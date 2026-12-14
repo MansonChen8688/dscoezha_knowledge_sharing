@@ -1,0 +1,5 @@
+# 抓取缓存（原始 HTML 体积大，仅本地保留；如需归档可移除此行）
+htmls/
+articles/
+papers/
+node_modules/
