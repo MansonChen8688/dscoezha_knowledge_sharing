@@ -24,7 +24,9 @@ node tools/fetch-wechat.mjs --from 1 --count 10 --theme path/to/theme.css
 
 ## Knowledge Sharing Skill
 
-整套「抓取 → 逐篇分类 → 联网补源文献 → 下载论文 → 校验目录」流程已固化为项目级 skill：
+整套「抓取 → 逐篇分类 → 按文献去重合并 → 联网补源文献 → 下载论文 → 校验目录」流程已固化为项目级 skill：
+
+- 目录产物：`2026/Knowledge-Sharing-Catalog.md`（15 列、无独立标题列；同一文献/工作合并为一条，差异字段转子列表；文章标题写入「资源 → 博客链接」超链接）
 
 - Skill 定义：`.qoder/skills/digest_wechat_blogs/SKILL.md`
 - 目录字段与规范：`.qoder/skills/digest_wechat_blogs/references/catalog-schema.md`

@@ -46,6 +46,7 @@ node tools/download-paper.mjs --name gabor-1946-theory-of-communication.pdf <pdf
 - CVPR：`cvpr-<year>-<firstauthor>_<shorttitle>.pdf`
 - 经典/其他：小写连字符语义名，如 `chan-vese-2001-active-contours-without-edges.pdf`、`gabor-1946-theory-of-communication.pdf`
 - 同一 PDF 被多行引用时复用已有文件并在各行「资源 → 本地文件」成员链接它，不重复下载。
+- 同一文献/工作被多篇博客报道时只保留一条合并行：`#` 记录全部原始 ID，博客链接写成带文章标题的子列表（`[标题](URL)`），差异字段转子列表；同一 arXiv 论文的 `/abs/` 与 `/pdf/` 链接先规范为 `/abs/` 再去重。主题相近但文献/工作不同的独立文章不要合并。
 
 ## 异常与收尾
 

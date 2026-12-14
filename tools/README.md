@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | `fetch-wechat.mjs` | 逐篇抓取公众号文章并提取正文 | `2026/Blogs.md`（默认） | `2026/htmls/raw/<token>.html`（原始）、`2026/htmls/<token>.html`（清洗排版）、`2026/articles/*.md`、`2026/htmls/index.json` |
 | `download-paper.mjs` | 下载论文 PDF 并校验文件头 | arXiv ID / PDF URL | `papers/*.pdf`（arXiv 默认 `arxiv-<id>.pdf`） |
-| `audit-catalog.mjs` | 校验目录表格与本地资料完整性 | `2026/Knowledge-Sharing-Catalog.md`、`papers/` | 结构/链接/PDF/缺失 PDF/异常统计 |
+| `audit-catalog.mjs` | 校验目录表格与本地资料完整性 | `2026/Knowledge-Sharing-Catalog.md`、`papers/` | 结构/链接/PDF/去重/缺失 PDF/异常统计 |
 
 ### fetch-wechat
 
@@ -61,8 +61,9 @@ node tools/audit-catalog.mjs --strict
 node tools/audit-catalog.mjs --catalog 2026/Knowledge-Sharing-Catalog.md --papers-dir papers
 ```
 
-- 校验每张目录表的表头、分隔行、数据行列数一致；检查 `#ID` 格式与重复
-- 校验「资源」列四个成员（博客链接、文献链接、项目地址(许可)、本地文件）格式正确；检查本地文件链接目标存在，PDF 具备 `%PDF-` 文件头
+- 校验每张目录表的表头、分隔行、数据行列数一致（当前 15 列，无独立「标题」列）；检查 `#ID` 格式与重复，合并行支持 `#a/#b` 复合序号
+- 校验「资源」列四个成员（博客链接、文献链接、项目地址(许可)、本地文件）格式正确；博客链接须为 `[文章标题](URL)`，支持 `<br/>&nbsp;&nbsp;&nbsp;&nbsp;- ...` 嵌套子列表；检查文献名不重复（同文献/同工作应合并）
+- 校验本地文件链接目标存在，PDF 具备 `%PDF-` 文件头
 - 报告 `papers/` 下 PDF 数量/大小/非法文件、资源列有文献链接但无本地 PDF 的条目、带「资料收集异常」的条目
-- 结构错误、断链、非法 PDF 返回退出码 1；缺失本地 PDF 默认视为 warning，`--strict` 时也会返回 1
-- `--json` 返回：`{ ok, rows, tables, columns, localFileLinks, validLocalPdfs, papers{}, anomalyRows, anomalies[], rowsMissingPdf[], errors[], warnings[] }`
+- 结构错误、断链、非法 PDF、重复文献名返回退出码 1；缺失本地 PDF 默认视为 warning，`--strict` 时也会返回 1
+- `--json` 返回：`{ ok, rows, articleIds, tables, columns, localFileLinks, validLocalPdfs, papers{}, anomalyRows, anomalies[], rowsMissingPdf[], errors[], warnings[] }`
