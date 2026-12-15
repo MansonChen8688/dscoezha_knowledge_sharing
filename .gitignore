@@ -3,3 +3,5 @@ htmls/
 articles/
 papers/
 node_modules/
+.tmp-recon/
+bak/
