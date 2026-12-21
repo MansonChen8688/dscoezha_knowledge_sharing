@@ -4,4 +4,24 @@ articles/
 papers/
 node_modules/
 .tmp-recon/
+.tmp-work/
+# 公式 proof sheet 与注入过程的临时包：由 scripts/math-proof.mjs / math-inject.mjs 随时重生成
+.tmp-eqproof/
 bak/
+
+# 2026/sharing 的分享产物体积大（原图 PNG、双语 SVG、原生公式 deck），只在本地保留。
+# 远端跟踪文本契约：2026/Knowledge-Sharing-Catalog.md、2026/Knowledge-Sharing-Review.md
+# 以及每个 topic 的 REVIEW.md（清点/论证图/分层计划/评审/校验记录）。
+2026/Blogs.md
+2026/sharing/**/assets/
+2026/sharing/**/*.pptx
+2026/sharing/**/*.png
+2026/sharing/**/*.svg
+2026/sharing/**/*.gif
+2026/sharing/**/*.pdf
+2026/sharing/**/*-zh.md
+2026/sharing/**/*-en.md
+# topic 侧的配图/公式映射与出图中间件：随 assets 一起留在本地
+2026/sharing/**/math-map.mjs
+2026/sharing/**/svg-math-map.mjs
+**/nul

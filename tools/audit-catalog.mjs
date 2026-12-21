@@ -23,7 +23,7 @@ const USAGE = `audit-catalog — 校验知识分享目录与本地资料
   - 每张目录表的表头、分隔行、数据行列数一致（当前 15 列，无标题列）
   - #ID 格式有效且不重复；合并行支持 #a/#b 复合序号
   - 资源列包含四个成员：博客链接、文献链接、项目地址(许可)、本地文件
-  - 博客链接为 [文章标题](URL)，多篇博客可用嵌套子列表（&nbsp; 缩进）
+  - 博客链接为 [文章标题](URL)，多篇博客可用嵌套子列表（&nbsp; 缩进）；目录外联网补录且确认无任何博客/机构新闻稿的条目，该成员按全库约定写为「—（说明）」
   - 文献名不重复（同文献/同工作应合并）
   - 资源列与本地文件中的 PDF 链接目标存在且具备 %PDF- 文件头
   - papers/ 下 PDF 具备 %PDF- 文件头
@@ -157,6 +157,7 @@ for (let i = 0; i < lines.length; i++) {
     errors.push({ line: lineNo, type: 'resource-format', message: `#${id} 资源列格式异常：${parsed.reason}` });
   } else {
     for (const link of parsed.entries['博客链接'] || []) {
+      if (link.startsWith('—')) continue;
       if (!/^\[[^\]]+\]\(https?:\/\/[^\s)]+\)$/.test(link)) {
         errors.push({ line: lineNo, type: 'resource-blog-link', message: `#${id} 博客链接需为 [文章标题](URL)，实际：${link.slice(0, 80)}` });
       }

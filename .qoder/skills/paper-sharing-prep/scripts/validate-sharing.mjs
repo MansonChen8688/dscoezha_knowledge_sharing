@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { readPackage } from './pptx-zip.mjs';
+import { classify } from './math-inject.mjs';
 
 const args = process.argv.slice(2);
 const ti = args.indexOf('--topic');
@@ -226,6 +228,99 @@ function numericSort(a, b) {
   return Number(a.match(/(\d+)(?!.*\d)/)?.[1] || 0) - Number(b.match(/(\d+)(?!.*\d)/)?.[1] || 0);
 }
 
+function checkDeckMath(deck) {
+  let entries;
+  try {
+    entries = readPackage(deck);
+  } catch (error) {
+    warn('EQ', `cannot open ${path.basename(deck)} as an OPC package (${error.message})`);
+    return { eqs: 0, pseudo: 0 };
+  }
+  let eqs = 0;
+  const eqPages = [];
+  const pseudoPages = [];
+  let pseudo = 0;
+  let chars = 0, maxRun = 0, maxRunSlide = 0, tinyRuns = 0, moderate = 0, slideCount = 0;
+  const heavy = [];
+  for (const e of entries) {
+    const m = e.name.match(/^ppt\/slides\/slide(\d+)\.xml$/);
+    if (!m) continue;
+    const xml = e.data.toString('utf8');
+    slideCount++;
+    // mc:Fallback keeps the pre-injection pseudo text on purpose (so non-a14 renderers still show
+    // something), so counting it would double every converted equation as both prose and pseudo.
+    const visible = xml.replace(/<mc:Fallback>[\s\S]*?<\/mc:Fallback>/g, "");
+    const n = (xml.match(/<m:oMath/g) || []).length;
+    if (n) { eqs += n; eqPages.push(`${m[1]}=${n}`); }
+    let hits = 0, slideChars = 0;
+    for (const g of visible.matchAll(/<a:t>([\s\S]*?)<\/a:t>/g)) {
+      const t = decodeXml(g[1]);
+      if (t.length <= 220 && classify(t)) hits++;
+      slideChars += t.trim().length;
+      if (t.trim().length > maxRun) { maxRun = t.trim().length; maxRunSlide = +m[1]; }
+      // small type is how a text wall gets squeezed onto a page, so count it as its own signal
+      const sizes = visible.slice(Math.max(0, g.index - 400), g.index).match(/sz="(\d+)"/g) || [];
+      const sz = sizes.length ? +sizes[sizes.length - 1].replace(/\D+/g, "") : 0;
+      if (sz && sz < 1200 && t.trim().length > 60) tinyRuns++;
+    }
+    if (hits) { pseudo += hits; pseudoPages.push(`${m[1]}=${hits}`); }
+    chars += slideChars;
+    if (slideChars > 1400) heavy.push({ slide: +m[1], chars: slideChars });
+    else if (slideChars > 1000) moderate++;
+  }
+  const mediaFiles = entries.filter((e) => /^ppt\/media\/[^/]+$/.test(e.name)).length;
+  const notesFiles = entries.filter((e) => /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(e.name)).length;
+  return { eqs, pseudo, eqPages, pseudoPages, chars, maxRun, maxRunSlide, heavy, moderate, tinyRuns, slides: slideCount, mediaFiles, notesFiles };
+}
+function reportDeckMath(deck, review, stats) {
+  const name = path.basename(deck);
+  const listed = (arr) => arr.slice(0, 10).join(' ') + (arr.length > 10 ? ` (+${arr.length - 10} more)` : '');
+  if (stats.eqs) ok(`EQ: ${name} has ${stats.eqs} native equation(s) on slide(s) ${listed(stats.eqPages)}`);
+  if (stats.pseudo) {
+    warn('EQ', `${name}: ${stats.pseudo} pseudo-formula run(s) remain on slide(s) ${listed(stats.pseudoPages)}; `
+      + `convert with scripts/math-inject.mjs --scan then --install --backup, or record "未做原生公式" with the reason in REVIEW.md`);
+  }
+  if (stats.eqs && !/原生公式|OMML|oMath|math-inject/i.test(review)) {
+    warn('EQ', `${name}: native equations exist but REVIEW.md never mentions them; record the injection round, backup file and page list`);
+  }
+  if (stats.eqs) {
+    warn('EQ', `${name}: ${stats.eqs} equation(s) are mc:Choice-only, so any office MCP write + save_document on this deck would delete them (deck-guard.mjs repeats this)`);
+  }
+  // Density stays a warning: only the speaker knows whether a page is meant as a read-along
+  // backup slide, so the validator surfaces the signal instead of blocking delivery.
+  const heavy = stats.heavy || [];
+  const dense = [];
+  if (heavy.length) dense.push(`${heavy.length} slide(s) over 1400 body chars (${heavy.map((h) => `slide${h.slide}=${h.chars}`).join(' ')})`);
+  if ((stats.maxRun || 0) > 260) dense.push(`longest single run ${stats.maxRun} chars on slide${stats.maxRunSlide} (a paragraph, not a bullet)`);
+  if (stats.tinyRuns) dense.push(`${stats.tinyRuns} run(s) under 12pt carrying >60 chars`);
+  if (dense.length) {
+    const extra = stats.moderate ? `, ${stats.moderate} more slide(s) at 1000-1400` : "";
+    warn('DENSITY', `${name}: ${dense.join('; ')}${extra}; split the page, move the prose to speaker notes, or keep it as labelled 追问备份`);
+  } else if (stats.chars) {
+    ok(`DENSITY: ${name} has no slide over 1400 body chars, no run over 260 chars, no sub-12pt long run (${stats.chars} body chars over ${stats.slides} slides)`);
+  }
+  checkDeckBaseline(name, review, stats);
+}
+
+// A vN record in REVIEW.md can carry `<!-- baseline: slides=30 media=31 eqs=42 notes=30 -->`.
+// The last such line is what the speaker says the delivered deck contains; comparing it with
+// the real package catches the silent failure mode where an MCP re-save dropped every equation.
+function checkDeckBaseline(name, review, stats) {
+  const lines = [...review.matchAll(/<!--\s*baseline:\s*([^>]*?)\s*-->/g)].map((m) => m[1]);
+  if (!lines.length) {
+    warn('BASELINE', `${name}: the last REVIEW.md round has no \`<!-- baseline: slides=… media=… eqs=… notes=… -->\` line, so later re-saves cannot be diffed`);
+    return;
+  }
+  const claimed = Object.fromEntries(lines[lines.length - 1].split(/[\s,]+/).filter(Boolean).map((kv) => kv.split("=")));
+  const actual = { slides: stats.slides, media: stats.mediaFiles, eqs: stats.eqs, notes: stats.notesFiles };
+  const drift = Object.keys(actual)
+    .filter((k) => claimed[k] !== undefined && +claimed[k] !== actual[k])
+    .map((k) => `${k}: REVIEW says ${claimed[k]}, package has ${actual[k]}`);
+  if (drift.length) warn('BASELINE', `${name}: recorded baseline no longer matches the deck (${drift.join('; ')})`);
+  else ok(`BASELINE: ${name} matches the recorded baseline (slides=${actual.slides} media=${actual.media} eqs=${actual.eqs} notes=${actual.notes})`);
+}
+
+
 function checkDeck(dir, pptx, enSvgCount, sourceCount, review) {
   if (!pptx.length) {
     warn('PPT', 'no .pptx in topic folder; allowed only when a deck was not requested');
@@ -233,6 +328,9 @@ function checkDeck(dir, pptx, enSvgCount, sourceCount, review) {
   }
   const deck = path.join(dir, pptx[0]);
   ok(`PPTX present: ${pptx[0]}`);
+  // Runs before the unzip-based checks on purpose: the OPC reader is pure Node, so the
+  // equation hazard is still reported on a machine without unzip.
+  reportDeckMath(deck, review, checkDeckMath(deck));
   let listing;
   try {
     listing = execFileSync('unzip', ['-Z1', deck], { encoding: 'utf8' });
@@ -251,6 +349,7 @@ function checkDeck(dir, pptx, enSvgCount, sourceCount, review) {
   const notes = entries.filter((line) => /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(line)).sort(numericSort);
   if (!slides.length) fail('PPT', `${pptx[0]}: no slides found`);
   if (notes.length !== slides.length) fail('PPT', `${pptx[0]}: ${notes.length} notes pages for ${slides.length} slides`);
+
 
   let teachingNotes = 0;
   for (let i = 0; i < slides.length; i++) {
