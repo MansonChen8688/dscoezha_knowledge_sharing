@@ -1,6 +1,6 @@
-# Internal Knowledge Sharing 文章目录（105 条 / 111 篇，已按文献去重）
+# Internal Knowledge Sharing 文章目录（107 条 / 111 篇博客 + 2 条联网补录，已按文献去重）
 
-- 来源：`2026/Blogs.md`（111 条链接）
+- 来源：`2026/Blogs.md`（111 条链接）；`#112`、`#113` 为目录外联网检索补录条目（无对应公众号文章）
 - 正文：`2026/articles/<token>.md`（逐篇抓取）
 - 生成日期：2026-12-15
 - 用途：分享选题前的全量初步梳理；同一文献/工作合并为一条，再按「一级 → 二级 → 三级」分类，并给出核心观点、创新点、关键数据与分享价值。
@@ -9,7 +9,7 @@
 
 | 维度 | 说明 | 为什么需要 |
 | --- | --- | --- |
-| # | 原始文章序号；合并行保留全部序号，如 `#22/#34/#95`（对应 `Blogs.md` 的 1-based 序号） | 追溯每篇公众号文章并避免重复条目 |
+| # | 原始文章序号；合并行保留全部序号，如 `#22/#34/#95`（对应 `Blogs.md` 的 1-based 序号）；`#112`/`#113` 为目录外联网补录，无对应博客序号 | 追溯每篇公众号文章并避免重复条目 |
 | 一级/二级/三级分类 | L1 领域 → L2 子方向 → L3 具体任务/方法 | 支撑按主题聚合与议程编排；避免"LLM/大模型"这类过宽分类 |
 | 文献名 | 论文/报告的英文原题；无对应论文时记 `—` | 方便按正式标题检索与引用，避免只记公众号标题 |
 | 算法名 | 方法、模型或工具/项目简称（如 PilotTTS、DepthART、OpenUI） | 用于议程命名、检索关键词与跨文章去重 |
@@ -19,7 +19,7 @@
 | 成熟度 | 论文 / 开源可复现 / 开源可部署 / 商业产品 / 教程 / 资讯 | 区分"能读"与"能用"，指导 PoC 选题 |
 | 简介 | 核心观点 / 创新点 / 关键数据（多级列表） | 一眼判断是否值得精读 |
 | 价值 | 高 / 中 / 低 + 理由 | 排序分享优先级 |
-| 资源 | 四成员列表：`- 博客链接: [文章标题](url)` / `- 文献链接: <url>` / `- 项目地址: <url>(许可)` / `- 本地文件: [pdf](../papers/xxx.pdf)`，成员间用 `<br/>` 分隔；同一工作多篇博客时博客链接为子列表 | 追溯原文、深挖文献与代码、确认许可、直接打开本地 PDF |
+| 资源 | 四成员列表：`- 博客链接: [文章标题](url)` / `- 文献链接: <url>` / `- 项目地址: <url>(许可)` / `- 本地文件: [pdf](../papers/xxx.pdf)`，成员间用 `<br/>` 分隔；同一工作多篇博客时博客链接为子列表；目录外联网补录且确认无任何博客/机构新闻稿的条目（如 `#113`）保留该成员但取值为 `—（说明）` | 追溯原文、深挖文献与代码、确认许可、直接打开本地 PDF |
 | 资料收集异常 | 论文付费墙/访问受限、链接失效、无公开论文/代码/许可、字段待核、原文来源未识别等 | 区分“确实没有”与“没能拿到”，便于后续补全与人工复核 |
 
 > 去重规则：同一文献/工作只保留一条；合并后相同内容留一份，不同内容转成子列表（普通字段用 `<br/>- 值`，资源成员内用 `<br/>&nbsp;&nbsp;&nbsp;&nbsp;- 值`，简介内部 `•` 子行用 `<br>&nbsp;&nbsp;•` 缩进）；博客链接统一写为 `[博客文章标题](URL)`，多篇博客按子列表列出；异常列合并时忽略 `—`，只保留实际异常项。
@@ -41,6 +41,7 @@
 | Agent与知识工程 | 代码与文档理解（1）；课程与教程（2）；团队知识与知识库（2）；Agent架构与OS（1）；Agent评测与基准（1）；Agent自改进与RSI（1）；Skills生态（4） | 12 |
 | 垂直行业与文档智能 | 医疗与病理（2）；OCR与文档智能（2） | 4 |
 | AI基础设施 | 存储与成本（1）；开发工具与终端（2）；推理引擎与缓存优化（1）；循环Transformer与训练效率（2） | 6 |
+| 科学ML与气象大模型 | 机器学习天气预报（2） | 2 |
 | 个人生产力与生活 | 生活非技术（1）；照片与媒体管理（2） | 3 |
 
 ## 二、逐篇目录
@@ -207,6 +208,13 @@
 | #110 | AI基础设施 | 循环Transformer与训练效率 | KV记忆复用与单轮解码 | <span style="color: green; font-weight: bold;">Mixture-of-Loops Transformer</span> | MoLT（MoLT-R / MoLT-KV / U-MoLT） | — | 未识别 | 论文解读 | 文本 | 开源可复现 | • 核心观点：循环 Transformer 的关键问题是“相邻循环传递什么”，MoLT 用 KV 作为跨深度、跨循环的选择性记忆<br>• 创新点：MoLA 混合循环注意力；MoLT-R 保留残差流读局部 KV、MoLT-KV 从 embedding 重启并读前缀记忆 KV 消除同位置依赖；U-MoLT 用 U 型结构解耦记忆构建与预测读取；loop-forcing 并行训练＋MoL/MoL-Hybrid 单轮解码<br>• 关键数据：400B token 预训练下 U-MoLT-700M 达 1.7× 验证 CE token 效率；3B-MoE 十域困惑度降 0.75、十任务平均精度 +2.1 点；Qwen3.5-0.8B 续训 100B token 在 11 域 CE 均优于基线、平均 1.4× token 效率；MoL-Hybrid-2 延迟 996.6 vs 1000.6 ms 接近非循环 OLMo3 | 高｜循环 Transformer 效率新范式，开源可复现并与 SMELT 形成对照 | - 博客链接: [华科×字节Seed｜循环LLM效率新范式✨](https://mp.weixin.qq.com/s/VyqiXC2QMDbMuyhWEe2LsQ)<br/>- 文献链接: https://arxiv.org/abs/2611.34923<br/>- 项目地址: https://github.com/hustvl/MoLT(—)<br/>- 本地文件: [arxiv-2611.34923.pdf](../papers/arxiv-2611.34923.pdf) | 项目仓库未提供 LICENSE，许可证未声明；原文来源账号未识别；原文发布日期待核；微信原文触发反爬验证（环境异常），离线 HTML 按 LinkDigest 摘要与 Microlink 正文重建 |
 | #111 | AI基础设施 | 循环Transformer与训练效率 | 等算力MoE循环缩放律 | <span style="color: green; font-weight: bold;">SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers</span> | SMELT | 2026-12-15 | 未识别 | 论文解读 | 文本 | 论文 | • 核心观点：循环 Transformer 的比较必须同时对齐每 token FLOPs、总参数与 KV 缓存，否则架构优势会与额外算力或容量损失混杂<br>• 创新点：用 MoE 解耦总参数与每 token 算力（收窄隐维支付第二次执行、增加专家补回参数），调整头维度与 GQA 比例使 KV 缓存持平，循环段残差按 1/r 缩放；200M 消融选定循环中间 50% 层两次；在 54B 非嵌入参数拟合独立 Chinchilla 缩放律<br>• 关键数据：四个规模至 54B 非嵌入参数，等损失下节省 6.8–18.0% 训练 FLOPs，下游提升超出验证损失预测且 Code 最大、随样本长度与上下文示例数增长；机制上第二次访问复用首轮专家（稀疏档仍复用 2–3 个）、放大同向残差写入、压低 attention sink 并把注意力转向内容相关 token | 高｜循环＋MoE 三预算对齐的缩放律，可与 MoLT 对照讲 | - 博客链接: [清华：ICLR满分，Astra同款循环注意力？](https://mp.weixin.qq.com/s/7MYE-XEYGov-5izTgVNyRA)<br/>- 文献链接: https://arxiv.org/abs/2609.01343<br/>- 项目地址: —(—)<br/>- 本地文件: [arxiv-2609.01343.pdf](../papers/arxiv-2609.01343.pdf) | 无公开代码仓库；无许可证；原文来源账号未识别；微信原文触发反爬验证（环境异常），离线 HTML 按 Microlink 正文重建 |
 
+### 科学ML与气象大模型（2 条）
+
+| # | 一级分类 | 二级分类 | 三级分类 | 文献名 | 算法名 | 日期 | 来源 | 类型 | 模态 | 成熟度 | 简介（核心观点 / 创新点 / 关键数据） | 分享价值 | 资源 | 资料收集异常 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #112 | 科学ML与气象大模型 | 机器学习天气预报 | 全球确定性预报 | <span style="color: green; font-weight: bold;">Technical overview and architecture of the FastNet Machine Learning weather prediction model, version 2.0 (global deterministic)</span> | FastNet v2.0（FastNet-2.0-det-global） | 2026-12-16 | Met Office × 艾伦·图灵研究所（AWAKEN 项目） | 论文解读 | 多模态｜气象网格场 | 论文（权重见 HF，尚未业务运行） | • 核心观点：一个尺度感知的小波损失可顶替多个专用损失项，模型更简单、训练更便宜、技巧反而更高<br>&nbsp;&nbsp;• 创新点：以双树复小波变换（DTCWT）损失作为唯一训练目标，替换 v1.1 的改进球谐损失＋水平梯度项＋风速风向解耦三项；处理器由消息传递 GNN 换成图 Transformer（对齐 AIFS 路线）；首个迁移到 ECMWF Anemoi 框架的 FastNet；新增总降水/对流降水/垂直速度输出<br>&nbsp;&nbsp;• 关键数据：N320≈31 km、13 气压层、85 输入/87 输出变量、10 天确定性预报；三阶段课程（O96 100k→N320 单步 50k→rollout 1–12 微调 18k）合计约 2560 GPU 小时；加回 v1.1 专用损失项使训练吞吐降约 45% 而指标无实质改善；2023 检验中相对业务 UM 全球模式平均 RMSE 低约 13.3%，热带气旋路径误差长期领先最多约 200 km，Storm Babet 96 h 以上中心位置误差 <250 km（对照组 300–500 km） | 高｜"损失函数做减法"的方法论可直接迁移到其它网格/场模型；图 Transformer＋小波损失的组合与业务数值模式的对标口径都有讨论价值 | - 博客链接: [New research shows AI can produce trustworthy, physically realistic weather forecasts](https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/new-research-shows-ai-can-produce-trustworthy-physically-realistic-weather-forecasts-)<br/>- 文献链接: https://arxiv.org/abs/2612.26768<br/>- 项目地址: https://huggingface.co/MetOffice/FastNet-global(待核)<br/>- 本地文件: [arxiv-2612.26768.pdf](../papers/arxiv-2612.26768.pdf) | 目录外联网补录条目（无对应公众号文章，`#` 非 Blogs.md 序号）；日期取 arXiv 提交日；「博客链接」填 Met Office 官方新闻页（2026-07-08，介绍的是 v1.1 损失函数工作而非 v2.0）；HF 权重页许可待核（本机访问 huggingface.co 失败），论文未声明训练代码是否开源；对比口径需注意：vs v1.1 时 v1.1 为 O96（≈100 km）而 v2.0 为 N320（≈31 km），vs UM 时 FastNet 验 ERA5、UM 验自家分析，非严格同真值 |
+| #113 | 科学ML与气象大模型 | 机器学习天气预报 | 区域概率降尺度 | <span style="color: green; font-weight: bold;">AnaMorph: Analog-Initialized Latent Transport for Probabilistic Downscaling across Regional Domains</span> | AnaMorph | 2026-12-14 | 挪威气象局（MET Norway, Oslo） | 论文解读 | 多模态｜气象网格场 | 论文（框架代码在 Anemoi 公开分支，实验脚本仓库当前 404，权重需向作者索取） | • 核心观点：概率降尺度的生成起点不必是高斯噪声——把历史真实观测到的**完整区域残差**当作源分布，再用条件流匹配把它"搬运"到当前全球状态；检索负责给出有组织的区域结构，搬运只做逐例修正，两者各自有独立增益<br>&nbsp;&nbsp;• 创新点：以 analog 检索初始化替代扩散/流匹配的高斯起点（analog ensemble × transport model 的组合，区别于把检索当条件信息的 retrieval-augmented diffusion）；生成迭代不在百万点原生网格上跑，而在共享的"时空因子潜空间"里做——160 个大气场按各数据集分别标准化后压到 71 个 PCA 因子，再投到每个区域各自的 10 万节点 Delaunay 加密网格，图 encoder–processor–decoder 学速度场，最后由 ≈5,400 万参数的图 decoder 带高分辨率地形/地表覆盖重建回原生网格；**一套权重跨 5 个欧洲区域产品**（不同网格、分辨率、采样频率），靠 dataset／频率／lead 嵌入区分；降水因大量干点+长尾脱离 PCA，单独一套 transport 与 ℒ_tp = ℒ_vel + 0.20 ℒ_grad + 1.0 ℒ_spec，回网格用固定插值（专用降水 decoder 与联合 decoder 都未证明更好）；比湿改在饱和相对坐标 h_d = logit[q / (c_d·q_sat)] 上校正；推理时用一个 128 万参数的无靶双塔 ranker 从 64 个候选里挑 20 个源<br>&nbsp;&nbsp;• 关键数据：全球背景为业务 IFS N320（≈31 km）经 IDW4 插值；区域端 MEPS（1 h 预报＋6 h 分析）、AROME Arctic、CERRA（5.5 km）、TITAN、UWC-West；邻居数经 12/24/32/64 消融；降水 CRPS 三级阶梯 0.45（历史场）→ 0.30（贴当前背景）→ 0.25（transport 后），五个含降水域同序且两步改进的配对 95% CI 排除零；单成员平均 RMSE 2.450→1.356 mm（−45%）、集合平均 RMSE 1.398→1.060（−24%）、SSIM +0.085、high-pass SSIM +0.087、LSD 降约 1/3，但 Phase-F／Event-F／spectral-CV 变化小且 CI 含零；6 h 降水 spread–skill 由 2.029 过散拉到 0.818，地面气压 0.365→0.384 仍强欠散；搬运后湿区比例 0.326 vs 真值 0.325；训练合计 ≈3,840 A100 GPU 小时／累积墙钟 29 h 56 min（作者自比公开的 Taiwan CorrDiff 单域实验 21,504 GPU-h 的约 18%，并注明这是跨硬件与跨输出集的裸 GPU-hour 比较）；单张 A100 出 20 成员需 2 min 45 s–5 min，6 个区域配置各占一卡并发 4 min 52 s；积分用 20 步 Heun，选定 analog 后 transport 是确定性的（集合多样性全部来自 20 个历史残差） | 高｜"把生成模型的源分布从噪声换成历史检索"与 #112 FastNet 的"把损失函数做减法"正好是 ECMWF Anemoi 生态里两条互补路线，可做成对照页；论文对"增益只出现在幅度与小尺度结构、不出现在特征落位"这一分裂证据写得极诚实（连自己造的 Phase-F 都只能事后验证、无法在推理时挑出最好成员），是讲清 CRPS／spread–skill／SSIM／FSS 各自能证明什么与不能证明什么的绝佳样本 | - 博客链接: —（MET Norway 未发新闻稿，联网检索仅 arXiv 一处命中）<br/>- 文献链接: https://arxiv.org/abs/2612.23252<br/>- 项目地址: https://github.com/ecmwf/anemoi-core/tree/0050fcd978b5e1bfea9763620dceb54bbc223505(公开，仓库另有 `downscaler` 分支)；实验脚本 https://github.com/OpheliaMiralles/downscaling_flowmatch_transport 当前 404(待核)<br/>- 本地文件: [arxiv-2612.23252.pdf](../papers/arxiv-2612.23252.pdf) | 目录外联网补录条目（无对应公众号文章，`#` 非 Blogs.md 序号）；日期取 arXiv 提交日；「博客链接」成员确认不存在（无机构新闻稿/第三方解读），故该成员写为 `—（说明）`，与 #112 不同；论文声明的实验脚本仓库当前返回 404，即脚本与权重、派生 source bank 均未公开可得（权重需邮件联系通讯作者，IFS 与区域分析档案受提供方许可限制，CERRA 走 Copernicus CDS）；受控单域基准（§6）中的 CorrDiff-mini 与全网格 EDM 均为"只针对单一区域域重训"，不能与 §5 的多域共享权重结果横向比较；与 NVIDIA 公开 CorrDiff checkpoint 的对比以及完整实验设置在本篇配套的 NeurIPS 2026 workshop 论文（OpenReview `jVQiqYxdY1`）里，正文未给数字；本条目未评估向未见区域网格的迁移能力；正文标题在 arXiv HTML 中被渲染成 "ProbabilisticDownscaling"（LaTeXML 丢空格），「文献名」已按 PDF 首页原题录入（**不含 "Efficient"**；带 Efficient 前缀的 "Efficient analog-initialized latent transport for spatially coherent probabilistic downscaling from global to kilometer scales" 是配套的 NeurIPS 2026 workshop 单域版论文标题，易混淆） |
+
 ### 个人生产力与生活（3 条）
 
 | # | 一级分类 | 二级分类 | 三级分类 | 文献名 | 算法名 | 日期 | 来源 | 类型 | 模态 | 成熟度 | 简介（核心观点 / 创新点 / 关键数据） | 分享价值 | 资源 | 资料收集异常 |
@@ -218,12 +226,14 @@
 ## 三、数据缺口
 
 - 已完成一轮 web search / 官方仓库核对，全部 111 篇（归并后 105 条）均在资源列与异常列给出文献、项目、许可的结论；约定：`—` 表示已检索确认无公开条目/未声明，`待核` 表示尚无法确认。
+- `#112` FastNet v2.0 为 2026-12-18 联网检索补录条目，不在 `2026/Blogs.md` 内，故「博客链接」成员改填 Met Office 官方新闻页，「日期」取 arXiv 提交日；因此本目录计数为 107 条 / 111 篇博客 + 2 条补录，`audit-catalog.mjs` 的 `articleIds` 亦会含这两个非博客序号。
+- `#113` AnaMorph 同为 2026-12-19 联网检索补录条目（arXiv:2612.23252v1，2026-12-14 提交），不在 `2026/Blogs.md` 内；与 #112 不同，**该工作没有任何公众号/官方博客或机构新闻稿**（联网检索仅 arXiv 一处命中），故资源列保留该成员但取值写为 `—（说明）`（`audit-catalog.mjs` 对以 `—` 开头的博客链接放行，其余仍要求 `[文章标题](URL)`）；「日期」取 arXiv 提交日；论文中的实验脚本仓库 `OpheliaMiralles/downscaling_flowmatch_transport` 实测返回 404（框架侧 `ecmwf/anemoi-core` 指定 commit 与 `downscaler` 分支可访问），因此「项目地址」记为部分公开＋待核。
 - 已按文献/工作去重：5 组重复记录（OmniVoice #7/#12、DepthART #22/#34/#95、Depth Pro 2 #37/#38、Ultralytics VLM #62/#77、WSM #64/#103）由 11 条合并为 5 条，原始 111 篇归并后为 105 条（新增 #107–#111 均未合并）；合并行中相同内容只保留一份，不同内容以子列表保留，博客文章标题内嵌在「资源 → 博客链接」超链接中。
 - 新增「资料收集异常」列：记录论文付费墙/访问受限、链接 404、无公开论文/代码/许可、字段待核、原文来源未识别或信息有限等情况；`—` 表示未发现异常；合并行的异常列记录组内实际出现的异常项（当前 55 条有异常）。
 - 文献：23 条文献链接为 `—`（确认无对应论文的工具/教程/工程实践/生活类，或合并后无公开论文的商业产品）；#105 d3-turbo 无专属论文，已补入其所属框架 vLLM Semantic Router 论文；#18 补入 README 引用的 Cordis 论文（A Programming Paradigm for Spatiotemporal Composability）；#75 补入 Gabor 1946 原始论文；#7/#12 共用底层 OmniVoice 论文；#70 为 6 模型合集，已补入 Unlimited-OCR-2 技术报告，其余模型未见官方论文；#23 补入文章引用的 3 篇论文，#47 补入底层 SAM 3 论文，#106 补入 MFlashKV 及 MSA2 / MiniMax-M4 配套论文；#14 补入 SCALAR 预印本；#107 一行汇总 JEPA 家族 8 篇文献（含博客未链接、已联网补查的 V-JEPA 2.1 arXiv:2603.14482）；#108–#111 新增 PEIRA/SADL、DepthMaster、MoLT、SMELT 对应论文（#108 一行含两篇）。
 - 项目：10 条确认无公开项目，9 条待核（#15、#54、#70、#78、#89、#93、#100、#102、#104）。
 - 许可：24 条无公开许可或为闭源/非开源（含 10 条无公开项目），9 条待核（#15 原链接 404、#54、#70、#78、#89、#93、#100、#102、#104），其余 72 条有公开许可。
-- 已下载论文 PDF 96 篇，统一存放在 `papers/`（arXiv 按 ID 命名，ICLR/CVF/经典论文按会议哈希或标题命名）；此前漏下的 #36 DispViT、#39 MoGe、#51 两篇经典论文、#53 Hyden 已补下（共 5 篇），第二轮复核补下 #23、#47、#70、#106 对应论文共 8 篇，第三轮按技术名联网溯源补下 #14 SCALAR 预印本、#18 Cordis、#75 Gabor 1946、#105 vLLM Semantic Router 共 4 篇（#7/#12 复用 OmniVoice 已有 PDF）；第四轮为 #107 补下 I-JEPA、V-JEPA、V-JEPA 2、V-JEPA 2.1、VL-JEPA、LeJEPA、INTACT 共 7 篇；第五轮为 #108–#111 补下 PEIRA、SADL、DepthMaster、MoLT、SMELT 共 5 篇（#108 合并两篇）。
+- 已下载论文 PDF 98 篇，统一存放在 `papers/`（arXiv 按 ID 命名，ICLR/CVF/经典论文按会议哈希或标题命名）；此前漏下的 #36 DispViT、#39 MoGe、#51 两篇经典论文、#53 Hyden 已补下（共 5 篇），第二轮复核补下 #23、#47、#70、#106 对应论文共 8 篇，第三轮按技术名联网溯源补下 #14 SCALAR 预印本、#18 Cordis、#75 Gabor 1946、#105 vLLM Semantic Router 共 4 篇（#7/#12 复用 OmniVoice 已有 PDF）；第四轮为 #107 补下 I-JEPA、V-JEPA、V-JEPA 2、V-JEPA 2.1、VL-JEPA、LeJEPA、INTACT 共 7 篇；第五轮为 #108–#111 补下 PEIRA、SADL、DepthMaster、MoLT、SMELT 共 5 篇（#108 合并两篇）；第六轮为目录外补录的 #112 下载 FastNet v2.0 技术报告 1 篇；第七轮为目录外补录的 #113 下载 AnaMorph（arXiv:2612.23252v1，29 页）1 篇。
 - 仍未下载的公开论文：#14 SCALAR++ 正式版（IJCV 2026，Springer 付费墙，ResearchGate 仅 Request full-text；已下预印本 SCALAR arXiv:2507.19946）；#100 DynamicKV（ICLR 2027 在投，仅 OpenReview，站点验证返回 403）；#107 引用的 LeCun 2022 立场论文（OpenReview 403，访问被拦截，正文以 OpenReview 链接保留）。此外 #98 为哈佛课程主页而非单篇论文，#70 为 6 个 OCR 模型合集，其余无 PDF 行均为确认无对应论文的工具/工程/资讯/生活类条目。
 - 本地 HTML 位于 `2026/htmls/<token>.html`（自包含离线版，保留图片），共 111 份。
 
@@ -240,6 +250,6 @@
 ## 五、后续动作建议
 
 1. 先按「分享价值=高」筛出主线候选，再在每个 L1 内挑 1–2 个代表工作，避免 105 条平铺。
-2. 人工复核 `待核` 项（主要分布：#54、#70、#78、#89、#93、#100、#104、#15），重点看后续是否放出代码或正式论文；#14 SCALAR++ 正式版、#100 DynamicKV 待有开放获取版本后可补下载。
+2. 人工复核 `待核` 项（主要分布：#54、#70、#78、#89、#93、#100、#104、#15、#113），重点看后续是否放出代码或正式论文；#14 SCALAR++ 正式版、#100 DynamicKV 待有开放获取版本后可补下载；#113 的实验脚本仓库 `OpheliaMiralles/downscaling_flowmatch_transport` 当前 404，后续若公开可回填「项目地址」并补权重许可。
 3. 图片分享类（23 篇）信息量有限，除 #9、#10、#19、#70 等已有关键信息外，其余建议只做趋势引用。
 4. 现场分享优先选「方法可迁移」与「已有开源可跑」的条目，论文-only 条目放在趋势页。

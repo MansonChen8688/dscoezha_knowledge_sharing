@@ -3,6 +3,87 @@
 - 审阅对象：`HoliLight-zh.md`、`HoliLight-en.md`、`assets/fig1–fig4-{zh,en}.svg`、`HoliLight-sharing.pptx`
 - 审阅依据：论文 arXiv:2612.02776v1（2026-12-01）、`2026/Knowledge-Sharing-Catalog.md` 条目 #69、项目页 https://lvsn.github.io/HoliLight
 - 目标：15 分钟组会分享；面向基础较弱的师弟师妹，同时经得住导师追问、视觉上达到可对外分享的 presentation 水准。
+- 原文事实源：本地 `papers/arxiv-2612.02776.pdf`（11 页正文；本地 PDF 不含 supplementary，文中提及的补充材料细节均标“待核对”）。旧版 MD/PPT 仅作线索，本版已逐页核对 PDF 全文、5 张图、4 张表、式 (1) 与全部正文数值。
+
+## 原文全量清点
+
+| 来源（Fig/Table/Eq/页） | 原文内容（一句话） | 关键数字/符号 | 在 MD 哪里讲 | 配图/SVG 或 source figure | 在 PPT 哪页 | 覆盖方式（完整/精简/明确省略+理由） |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fig. 1, p. 1 | 用 ASG 统一光照理解、环境图估计/编辑与重光照的 teaser，含画外 light 与物体渲染 | ASG；`−8 EV`；`Input image`、`Lighting condition`、`Generated view (environment map)`、`Object render` | zh/en 2–3 分钟 | `assets/src-fig1-overview.png`；`fig1-overview-{zh,en}.svg` | slide 4（重绘）、slide 13（原图备份） | 完整（原图 + 源图清单 + 重绘） |
+| Fig. 2, p. 3 | 两模型数据流：DINOv2+SpheRoPE 理解模型、FLUX.2 Klein+SpheRoPE 生成模型、三类应用 | 16 light queries；`One ASG per light`；`Dropped`；`Optional edit`；`ASG map / Source view / Noisy latent` | zh/en 3.1–3.3 | `assets/src-fig2-two-models.png`；`fig3-understanding-{zh,en}.svg`、`fig4-generation-{zh,en}.svg` | slide 5、7（重绘）、slide 13（原图备份） | 完整（原图 + 分解重绘） |
+| Fig. 3, p. 4 | 渲染损失对 HDR 环境图估计的定性影响 | 每张 env map 右上角内嵌 nine-sphere diffuse render；`Input / GT / w/ render loss / w/o render loss` | zh/en 3.3 Step 5 | `assets/src-fig3-render-loss.png` | slide 8、slide 14（原图备份） | 完整 |
+| Fig. 4, p. 7 | Laval Indoor 与 Poly Haven 上的环境图估计定性对比 | 列：`Input / DL-Turbo / UniLight / LiMo / Ours / GT`；上行 Laval Indoor，下行 Poly Haven | zh/en 主战场二 | `assets/src-fig4-qualitative-estimation.png` | slide 10（重绘归纳）、slide 14（原图备份） | 完整（原图入 MD 与备份页） |
+| Fig. 5, p. 8 | 画内与画外目标的重光界定性对比 | `In-frame target` / `Out-of-frame target`；白虚线输入 FoV，黄虚线背后光源；辅助视角仅 SyncLight 画外使用 | zh/en 主战场三 | `assets/src-fig5-qualitative-relighting.png` | slide 10（重绘归纳）、slide 15（原图附录） | 完整（原图入 MD 与附录页） |
+| Eq. (1), p. 4 | null query 给出的槽位存在概率 | $p_i=\\operatorname{sigmoid}(b-\\mathbf{z}_i^\\top\\mathbf{n}/\\lVert\\mathbf{z}_i\\rVert_2)$；16 queries；$b$ 初始化为 0；阈值 0.5 | zh/en 3.2 Step 2 | `fig3-understanding-{zh,en}.svg` | slide 5 | 完整（公式 + 逐符号解释 + toy 例） |
+| Table 1, p. 5 | 主光理解：直接参数化预测（上段）与从生成环境图拟合 ASG（下段） | 上段 Recall@30 0.187/0.172/0.462；Shape IoU 0.147/0.283/0.613；下段 6 方法全列 | zh/en 主战场一、3.2 证据 | `fig2-evidence-{zh,en}.svg` | slide 3、6、9、10 | 完整（上下两段口径分表；PPT 只取关键行） |
+| Table 2, p. 6 | 环境图估计主表：3 数据集 × 6 方法 × 12 指标（直接指标 + 9 球渲染） | Laval 289、Poly Haven Indoor 130 / Outdoor 493；9 球 PSNR 19.78/17.26/18.27；CVVDP 5.920 低于 LiMo 5.717 | zh/en 主战场二 | `src-fig4-qualitative-estimation.png`；`fig2-evidence-{zh,en}.svg` | slide 10（关键数字）、slide 14（原图备份） | 完整入 MD；PPT 精简为关键对比，原始 12 列全表留在 MD |
+| Table 3, p. 6 | 重光照基准：画内 / 画外目标各方法 PSNR/SSIM/LPIPS/DreamSim | 画内 HoliLight 21.93/0.874/0.251/0.100；画外 17.99/0.750/0.334/0.195；SyncLight 画外 14.53 且带辅助视角 | zh/en 主战场三 | `src-fig5-qualitative-relighting.png`；`fig2-evidence-{zh,en}.svg` | slide 10（关键数字）、slide 15（原图附录） | 完整入 MD；PPT 精简关键行 |
+| Table 4, p. 7 | 理解模型与生成模型消融（位置分配 / 各向同性 SG / 去 SpheRoPE / 去 lobe guidance / 去渲染损失） | Recall 0.387 vs 0.462；Shape IoU 0.482 vs 0.613；Log-I 3.365/2.838 vs 2.467；Dir 34.463/31.862 vs 30.883 | zh/en 3.2/3.3 证据、消融节 | `fig3-understanding-{zh,en}.svg`、`fig4-generation-{zh,en}.svg` | slide 6、8、14 | 完整（逐行入 MD；PPT 用柱状图呈现两组消融） |
+| Sec. 3.4, p. 5 | 训练数据与伪真值：LuxRemix OLAT 混合、5,938 张真实全景、SAM3 分割拟合 ASG | 每机位最多 7 张 OLAT；5,938 张；每张 9 裁剪（40°）；SAM3 + 固定光源类型提示 | zh/en 3.4 与局限 | 无独立原图（正文描述） | slide 11 | 完整入 MD；PPT 压缩为边界页 |
+| Sec. 4.1, pp. 5–6 | 基准、数据划分、指标与重光照基准构造 | 289 / 130 / 493 场景；每全景 10 裁剪（36°）、垂直 FoV 60°、4:3、512×1024；40 个 Blender 合成场景、60° OLAT 512×512 | zh/en 基准与设置 | 无独立原图 | slide 10、11 | 完整入 MD；PPT 精简 |
+| Sec. 5, p. 8 | 论文自述局限与未来方向 | 表示非空间变化、真实数据伪真值、改光不改灯 | zh/en 局限与复现 | 无独立原图 | slide 11 | 完整 |
+| Supplementary（本地 PDF 未包含） | 正文引用补充材料中的 ASG 完整参数化/对比、smooth PU21 细节、任务 prompt、更多定性结果 | 本地 PDF 仅 11 页正文，无法核对 supplement 页码/图表 | zh/en 相关处标“待核对” | — | — | 明确省略（本地 PDF 无 supplement；已在正文与审阅中披露，不编造） |
+
+## 论证图
+
+| Claim ID | 核心主张 | 证据等级 | 证据锚点（PDF 页/Sec/Fig/Table/Eq） | 能证明 | 不能证明/边界 | MD 落点 | PPT 落点 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | 以可编辑 ASG 作为共享光照条件，可把光照理解、HDR 环境图估计/编辑与重光照接到同一套接口上 | 间接证据 | Fig. 1 p. 1；Fig. 2 p. 3；Sec. 3.1–3.3；Table 1–3 | 同一 ASG 表示可被理解模型预测、被用户编辑、被生成模型当条件，并在三类任务上取得可测结果 | 未做“整套统一框架 vs 三个专用模型”的联合消融；各任务收益是系统级组合证据，不能把总增益全归给某一模块；部分基线输入/基准不等价（SyncLight 画外有辅助视角） | 2–3 分钟、3.2/3.3、实验总账 | slide 4、9、10、13 |
+| C2 | ASG 的各向异性形状表示比各向同性 SG 更能匹配真实光源形状 | 直接证据 | Table 4 上段 p. 7；Table 1 上段 p. 5 | 同一理解模型下，ASG 的 Shape IoU 0.613 高于各向同性 SG 的 0.482；直接参数化对比中 Shape IoU 0.613 高于 SH 0.147 / SG 0.283 | 各向同性 SG 在消融中方向/强度/颜色/Recall 略好（Recall 0.465 vs 0.462），不能讲成 ASG 全指标更强；未报告真实下游渲染或用户编辑实验 | 3.1 ASG、3.2 证据、消融读法 | slide 6 |
+| C3 | 16 个查询 + null 存在概率 + 匈牙利匹配，能稳定处理数量可变、无序排列的主光源 | 直接证据 | Eq. (1) p. 4；Sec. 3.2；Table 4 上段 p. 7 | 按强度排序的位置分配在 Table 4 上段显著更差：Recall@30 0.387 vs 0.462、Dir 35.289° vs 25.534°；null 阈值 0.5 决定有效槽位 | 未单独消融 null 查询或匹配代价逐项；SpheRoPE 去掉后 Recall 0.472 甚至略高、Dir 25.977°，作者也承认 FoV 可由编码器学到，不能把 SpheRoPE 讲成主因 | 3.2 Step 1–3、证据与增益 | slide 5、6 |
+| C4 | 栅格化 ASG 条件与端到端 9 球渲染损失分别改善生成环境图的光源位置、HDR 颜色/强度与形状 | 直接证据 | Sec. 3.3 p. 4；Fig. 3 p. 4；Table 4 下段 p. 7 | 去掉 ASG 条件：Dir 34.463°、Log-I 3.365、Shape 0.489；去掉渲染损失：Dir 31.862°、Log-I 2.838；完整模型 30.883° / 2.467 / 0.617 | 渲染损失主要改善 HDR 颜色/强度（去掉后 Recall 0.566 与 0.577 接近）；固定 9 球光传输矩阵与合成 OLAT 设定，未证明对任意场景/镜面反射成立；正文未给损失权重与实现细节 | 3.3 Step 5、证据与增益 | slide 7、8、14 |
+| C5 | 完整 HoliLight 在环境图估计与（含画外的）重光照上优于专用基线 | 直接证据 | Table 2 p. 6；Table 3 p. 6；Fig. 4–5 pp. 7–8；Sec. 4.2–4.4 | 三套数据 9 球 PSNR 19.78/17.26/18.27；画内重光照 PSNR 21.93 vs SyncLight 16.20；画外 17.99 vs 14.53 | 并非所有指标最好：LiMo 在 CVVDP 三套都略好（5.717/5.745/6.861 vs 5.920/6.078/7.109）；LiMo† 与 Poly Haven 测试集有训练重叠；SyncLight 画外用了辅助视角；重光照仅 40 个自建 Blender 合成场景；FLUX/Qwen 仅文本提示控制 | 主战场二/三、实验总账 | slide 9、10、15 |
+| C6 | 真实训练数据依赖 SAM3 分割拟合的 ASG 伪真值，这支持规模扩展但带来可解释的误差边界 | 间接证据 | Sec. 3.4 p. 5；Sec. 5 p. 8 | 明确给出 5,938 张真实全景、9 裁剪、SAM3 提示分割和 SGD 拟合的伪真值构造流程；作者在局限中承认可能漏小/异常灯具 | 未报告伪真值相对人工标注的定量误差；不能把 Table 1 上段解读成与物理真值的一致度；真实数据源与训练集重叠/split 细节只在正文描述 | 3.4 训练数据、局限与复现 | slide 11 |
+
+## 论文类型路由
+
+- 主导类型：新机制/新模块
+- 次导类型：新损失/新表示
+- 路由理由：论文的核心贡献是“以可编辑 ASG 为共享表示 + 理解/生成两个 transformer 模块”的机制组合，并用理解侧查询/匹配与生成侧渲染损失支撑；不是单一 benchmark 或纯效率工作。ASG 新表示与渲染损失作为次导线，不强行套成三卡点模板。
+- 证据入口：Sec. 3.1–3.3 与 Fig. 2（机制与数据流）→ Table 1 与 Table 4 上段（理解机制/表示消融）→ Table 4 下段与 Fig. 3（生成条件/渲染损失消融）→ Table 2/3 与 Fig. 4/5（系统主结果与定性边界）。
+- 故事节拍：问题现场（三任务、三表示、画外灯）→ 核心洞察（照片 = 全景裁剪、ASG = 共享接口）→ 模块 A（理解）与模块 B（生成）各自“怎么做/为什么有效/消融” → 总账与边界 → 追问备份原图与附录原图。
+
+## 费曼备课蓝图
+
+| 机制 / Claim | 人话动作（输入→操作→输出） | 因果链（区分来源） | 可算的小例子（toy example） | 边界 / 反事实 | 检查题与常见误解（teach-back） | 跨产物落点 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ASG 共享接口（C1/C2） | 从任意 FoV 图出发：理解模型把光源写成一行行可编辑 ASG 参数（方向、形状、HDR 颜色），编辑后生成模型按这页“灯表”重画同视场图或 360° 环境图 | [论文原文] ASG 能表达非各向同性光形，作为两个模型的共享条件；[讲者推断] 参数表可人工改，所以画外灯也能被改；[外部补充] 无 | 场景 2 盏灯：查询 1/2 匹配 A/B 且 $p_1=0.92, p_2=0.81$ 保留，其余 14 个 $p_i \\le 0.3$ 丢弃；若换成 2:1 椭圆窗，圆形 SG 只能覆盖部分光斑（Table 4 上段 Shape IoU 0.613 vs 0.482） | 去掉 ASG 条件（by 论文 Table 4 下段）：方向 34.463°、Log-I 3.365、Shape 0.489；ASG 只描述到达相机的远场光，无 3D 位置 | “16 个槽位代表一张图必须有 16 盏灯吗？”（不是；阈值 0.5 决定存在）；“ASG 在所有指标都更好吗？”（不是；SG 在消融的方向/Recall 略好，ASG 买形状）；“画外灯是生成器凭空发明的吗？”（不是；球面坐标里本来就在，只是没进相机 FoV） | MD 2–3 分钟、3.1–3.3；SVG fig1/fig3/fig4；slide 4/5/6/7；notes 的 Board order 与 Check question |
+| null 查询 + 匈牙利匹配（C3） | 16 个查询先与 null 向量比出存在概率，再按方向、色度、对数强度和存在概率的代价与真值灯做一一匹配，最后逐项回归/分类损失 | [论文原文] 匹配避免固定强度排序把无序问题变成歧义排名；[讲者推断] 查询数固定、存在概率处理可变数量 | 2 盏灯：查询 1→A、查询 2→B，其余 $p_i \\le 0.3$ 丢弃；若改成按强度排序的位置分配，Table 4 上段 Recall@30 从 0.462 掉到 0.387、Dir 从 25.534° 升到 35.289° | 未报告单独去掉 null 查询或拆开匹配代价的消融；SpheRoPE 去掉后 Recall 0.472 / Dir 25.977° 与完整模型接近，不能归因过强 | “为什么不用强度从大到小直接分配？”（排序有歧义且强制一一对应）；“SpheRoPE 是主要增益来源吗？”（不是；消融显示影响很小，作者保留用于对称/避免歧义） | MD 3.2 Step 2–3；SVG fig3；slide 5/6；notes |
+| SpheRoPE 共享方向坐标（C1/C3 边界） | 输入图像块 → 用相机朝向与 FoV 算每个 patch 的 3D 方向 → 旋转位置编码；不同投影/视场的图都在同一球面方向系里 | [论文原文] 透视裁剪与 360° 全景共用方向坐标，画外灯和画内灯在同一框架；[讲者推断] 这样生成模型不必为每种投影单独加条件通道 | 60° FoV 裁剪只覆盖 3D 方向球的约 1/6（60/360），但整张图连同背后 300° 方向仍在同一 ASG 球面上；一盏在方位角 180° 的灯在输入像素里看不见、在 ASG 表里仍是可编辑的一行 | 去掉 SpheRoPE：Recall 0.472（略高于 0.462）、Dir 25.977°、Log-I 1.719，说明 FoV 可由编码器学到；不能讲成性能主因；VAE 循环填充细节在正文提及但 supplement 未在本地 PDF | “为什么照片和全景能共用一个生成模型？”（同一方向位置编码 + 同一 ASG 坐标）；“画外灯在哪里？”（在 360° 方向坐标中，只是不在输入 crop 里） | MD 3.1；SVG fig1/fig4；slide 4/5/7；notes |
+| 渲染损失（C4） | 训练时每隔 8 步从噪声做 4 步推理 → 解码线性 HDR → 乘固定 9 球光传输矩阵 → 与真值渲染算 RMSE → 穿过解码/去噪反传 | [论文原文] 扩散/流匹配损失偏爱细节，对整体 HDR 颜色和强度不负责；[讲者推断] 用下游渲染误差直接监督“拿这盏灯照物体”的结果，补上物理一致性 | 固定 9 球场景、预计算光传输矩阵：给定一张环境图即可得到 9 球渲染；Table 4 下段去掉渲染损失 Log-I 2.467→2.838、Dir 30.883°→31.862°；去掉 ASG 条件 Log-I 2.467→3.365、Shape 0.617→0.489 | 固定 9 球、漫反射、合成 OLAT 设定；未证明镜面/复杂几何；正文未给损失权重、矩阵维度与训练步数细节；去掉渲染损失 Recall 0.566 仍接近 0.577，主要影响颜色/强度 | “渲染损失和扩散损失有什么区别？”（一个管画得像，一个管照得对）；“去掉 ASG 条件和去掉渲染损失哪个更伤？”（表中两者分别伤形状/位置与 HDR 强度，需分开读） | MD 3.3 Step 5；SVG fig4 与 `src-fig3-render-loss.png`；slide 7/8/14；notes |
+| 重光照与画外目标（C5） | 输入图 + 修改后的 ASG 条件 → 生成模型输出同 FoV 重光照图（img→img），或在无修改时输出 360° 环境图（img→env），也可直接编辑全景（env→env） | [论文原文] ASG 把画外灯带进条件；生成模型在混合透视/全景数据上训练；[讲者推断] 因此不必像 SyncLight 那样额外拍一张看到灯的辅助视角 | 输入裁剪 FoV 60°（仅 1/6 方向球），目标灯放背后；HoliLight 从 ASG 表读到背后灯并改目标图。Table 3：画内 PSNR 21.93（SyncLight 16.20）、画外 17.99（SyncLight 14.53 但带辅助视角） | 重光照基准只有 40 个作者自建 Blender 合成场景，非公开标准 benchmark；SyncLight 画外拿到额外辅助视角，不是同等输入；Qwen/FLUX 仅文本控制；LightLab/LuxRemix/TokenLight 未开源未比；编辑指改光照条件，不改灯具几何 | “画外指标赢 SyncLight 能直接说方法更强吗？”（不能忽略辅助视角）；“40 个合成场景能代表真实吗？”（不能，需外部验证）；“哪些光照指标不是最好？”（LiMo 在 CVVDP 三套都略好，LiMo† 有训练重叠） | MD 主战场三、局限；SVG fig2 与 `src-fig5-qualitative-relighting.png`；slide 9/10/11/15；notes |
+
+**丢三落四自检**：Fig.1–5、Table 1–4、Eq.(1)、Sec. 3.4/4.1/5 均已在上表登记并落到 MD 与 PPT 主线/备份；本地 PDF 不含 supplement，相关细节显式标“待核对”，未编造。
+
+## 分层 Deck 计划
+
+**核心收获**（现场只要求带走 3 件事）：
+1. 一张照片是 360° 全景的裁剪；把主光写成可编辑 ASG 表，理解、估计、重光照共用一个接口（C1）。
+2. 消融证明机制各自买什么：ASG 买形状（C2），查询+null+匈牙利匹配买无序与数量（C3），ASG 条件与渲染损失买生成端位置/颜色/强度（C4）。
+3. 主表总体领先但有清晰边界：CVVDP 不如 LiMo、LiMo† 有重叠、SyncLight 画外有辅助视角、重光照仅 40 个合成场景、真实数据伪真值（C5/C6）。
+
+**主线**（15分钟，12页，对应 slide 1–12）：
+- slide 1 封面：标题、论文信息、一句核心洞察；
+- slide 2 Hook：三任务三表示 → 标准流程的割裂；
+- slide 3 问题现场：F1/F2/F3 的代表数字（Recall 0.172/0.187/0.462、画外 17.99 vs 14.53、渲染损失 Log-I 2.838 vs 2.467）；
+- slide 4 核心洞察：Fig.1 重绘总览（原图在 backup slide 13），ASG 当统一接口；
+- slide 5 模块 A 怎么做：理解模型 DINOv2 + 16 queries + null + 匈牙利匹配（Eq. 1/figure）；
+- slide 6 模块 A 为什么/消融：Shape IoU 0.613 vs 0.482、位置分配 0.387/35.289°；
+- slide 7 模块 B 怎么做：FLUX.2 Klein + 栅格化 ASG + SpheRoPE + 渲染损失；
+- slide 8 模块 B 为什么/消融：去条件/去渲染损失的 Log-I 与方向误差柱状图；
+- slide 9 结果一：直接参数化 Recall@30 对比（Table 1 上段 / Fig.2）；
+- slide 10 总账：环境图与重光照关键数字（Tables 2–3）；
+- slide 11 局限与复现：远场光照、伪真值、无代码、基准边界；
+- slide 12 收束：三句话 + 三个讨论题。
+
+**追问备份**（对应 slide 13–14，放在主线之后，不挤占 15 分钟）：
+- slide 13：原论文 Fig. 2（及 Fig. 1 要点）原图锚点，追问 pipeline 细节时展示；
+- slide 14：原论文 Fig. 3（渲染损失定性）+ Fig. 4（环境图估计定性）原图与口径提示，追问 HDR 颜色/形状时展示。
+
+**课后附录**（对应 slide 15，自读）：
+- slide 15：原论文 Fig. 5 画内/画外重光照定性案例 + 复现/待核对清单（本地 PDF 无 supplement）。
+
+**完整性与省略说明**：Table 2 全 12 列、Table 3 全行、Table 4 全行均完整保留在 MD；PPT 主线只放关键数字与柱状图，原始全表与 supplement 缺口在 MD/附录页交代。
 
 ## 结论总览
 
@@ -12,6 +93,7 @@
 | 导师 | 通过（补足创新点边界与后续接口） | 容易把贡献说成“又一个重光照模型”；需区分接口层、模型层、训练层贡献 | 新增“导师视角”：创新分层、价值、边界、3 个讲者延伸 follow-up |
 | UI 设计师 | 通过（图/PPT 已重构） | 英文标签需压在限长内；Table 2 列多易换行错位；页面需 action title 与节奏 | 精简全部英文图标签并逐张核宽；Table 2 拆为三张 12 列表；按 12 页 storyboard 生成原生 PPTX |
 | 原作者 | 通过（边界已标注） | 防“全面 SOTA”与“SpheRoPE 是主因”误读；伪真值、LiMo† 重叠、40 场景合成基准需讲清 | 按原文保守表述核对全部数字与表注；正文与审阅补充标注伪真值与基准来源 |
+| 备课老师 | 通过（补 toy/反事实/检查题/前因后果） | 初版缺显式 toy 例、原文清点与五节规划；本地 PDF 无 supplement 需披露 | 新增三处 toy callout、五张原文图嵌入与 3 张 PPT 备份/附录原图页；新增 `原文全量清点/论证图/类型路由/费曼备课蓝图/分层 Deck 计划` 与 15 页教学备注 |
 
 ## 1. 基础较差的学弟视角：是否清晰直观
 
@@ -80,13 +162,41 @@
 - 40 个重光照场景是作者自建合成基准，非标准公开 benchmark；画外光源是球面坐标里本就在、只是没进相机，不是生成器凭空发明。
 - “editing” 指编辑光照条件（ASG），不是编辑灯具或几何；“提升到 3D”“视频重光照”等属于讲者延伸，已在导师视角中明确标注。
 
+## 5. 备课老师视角：前因后果、费曼式原理与实验设计
+
+**前因后果是否讲清**
+- 旧范式：光照理解、环境图估计、重光照长期由不同模型/表示处理（Sec. 1）；旧表示各自合理——参数化 SG/SH 紧凑可编辑，环境图完整但不能直接编辑——但在“画外光源”与“HDR 颜色/强度保真”上失效。
+- 本文改写假设：把普通照片视作 360° 等距柱面全景的裁剪，用 ASG 作为可编辑共享条件；为什么现在可行：DINOv2/FLUX.2 等强骨干 + 空间方向编码 SpheRoPE + 合成 OLAT 数据使训练跨 FoV 模型成为可能。该段在 MD 的 0–2 分钟与 3.1 中展开，外部背景缺失处未强行引用；本地 PDF 无 supplement 已明确披露。
+
+**原理是否达到费曼式可讲**
+- 已在 MD 3.1 加入“圆斑对椭圆窗”toy 例，3.2 Step 3 加入“16 个查询只留 2 盏灯”toy 例，3.3 Step 5 加入“9 球渲染损失”toy 例；三者均对应本文件 `## 费曼备课蓝图` 的行与 Claim C2/C3/C4，且各自落到 `fig3-understanding`、`fig4-generation`、`src-fig3-render-loss.png`。
+- 常见误解已在 MD/REVIEW 明确修正：不要把 SpheRoPE 讲成性能主因（Table 4 去掉后 Recall 0.472 反而略高）；不要把 ASG 讲成全指标更好（各向同性 SG 在 Recall/Dir/Log-I/Color 略好，ASG 买的是 Shape IoU 0.613 vs 0.482）；不要把画外重光照对比说成同等输入（SyncLight 画外有辅助视角）。
+
+**实验设计可视化与反事实**
+- 理解侧：假设“ASG/查询匹配/SpheRoPE 各自有效”→ 干预是逐项替换/去掉 → 对照为 Table 4 上段各行 → 指标为 Recall@30/Dir/Log-I/Color/Shape IoU → 反事实即位置分配 0.387/35.289°、各向同性 SG Shape 0.482、去 SpheRoPE 0.472/25.977°。
+- 生成侧：去掉 ASG 条件与去掉渲染损失分别对应 Table 4 下段两行（Log-I 2.467→3.365/2.838），再用 Fig. 3 定性图与 Table 2/3 主结果交叉检查；已在 slide 6/8 用原生/图形化对照呈现。
+- 主结果：Table 2（直接 + 9 球）与 Table 3（画内/画外）区分指标口径与基线特权；40 个 Blender 合成场景、LiMo† 重叠、CVVDP 例外均写入边界。
+
+**检查题与讲者备注**
+- 每个核心机制在 `## 费曼备课蓝图` 给出 2 个 teach-back 问题及常见误解；PPT 每页 notes 都包含 `Board order / Check question / Teach-back`。
+- 发现的待改进项：初版 MD 没有显式 toy 例与本地 PDF 无 supplement 的缺口说明 → 已补三个 toy callout、五张原文图与源图清单；初版 REVIEW 缺五节规划与备课老师角色 → 已补全；初版 PPT 只有 4 张重绘 SVG 且无教学备注 → 已新增 3 张原文图备份/附录页并重写 15 页 notes（见校验记录）。
+
 ## 交付校验清单
 
 - [x] 中英 Markdown 公式全部 LaTeX，无伪公式代码块
 - [x] 中英 SVG 由统一模板生成，公式使用文字/标签而非伪公式占位；无 `data-math` 残留；英文图无 CJK
 - [x] 表格列数一致、本地链接存在、英文 md 无 CJK（`validate-sharing.mjs` 校验）
 - [x] 四张图逐张截图目视检查：无溢出/重叠/遮挡
-- [x] 12 页原生 PPTX 已生成；`check_deck` 审计 0 问题，12 页英文讲者备注齐全；整页视觉预览未做（本机无 headless Office 渲染器，4 张英文图素材已逐张截图目视检查）
+- [x] 15 页原生 PPTX（12 页主线 + 2 页追问备份 + 1 页课后附录）已生成；嵌入 9 个媒体文件（4 张重绘英文图 + 5 张原文图）；`check_deck` / `save_document` 返回 `delivery.status=complete`、`issueCount=0`；15 页英文讲者备注均含 Board order / Check question / Teach-back；整页视觉预览未做（本机无安全 headless Office 渲染器），已检查 4 张英文 SVG 截图与 5 张原文图裁切，保留并披露 `[VISUAL]` 警告
+
+## 校验与复现记录
+
+- 命令：`node .qoder/skills/paper-sharing-prep/scripts/validate-sharing.mjs --topic "2026/sharing/Image Generation and Editing/HoliLight"`
+- 结果：0 failure / 1 warning。
+  - 通过：英中 MD 链接/表格/显式算术、论证图 6 条可追溯 Claim、论文类型路由 `新机制/新模块`、5 张原文图尺寸、4 组双语 SVG、双语小数目多重集一致、PPTX 9 个嵌入媒体、15 slides / 15 notes pages / 15 teaching-guided notes。
+  - 警告 `[VISUAL]`：未做整页渲染视觉预览；`check_deck` 的结构/几何审计、SVG 截图检查与原文图裁切检查不能替代整页渲染检查，按 skill 规则保留并在此披露。
+- PPTX 保存：`check_deck` 与 `save_document` 使用同一 15 页 requirements，返回 `saved-file-reopened`、`delivery.status=complete`、`issueCount=0`；`auditSummary=needs_review` 仅包含继承既有版式的 9 页小字号可读性建议，无溢出/遮挡错误。
+- 本地 PDF 缺口：仅有 11 页主文、无 supplement；ASG 完整公式、smooth PU21 细节与全部提示词仍标注为待核对。
 
 <!-- story-v2:start -->
 ## 故事化重生成记录（v2）
@@ -96,4 +206,14 @@
 - 12 页 PPTX 重建：4 张英文 SVG 转为 2× PNG 嵌入 `ppt/media/`；方法页用 `image-main` 嵌图，证据页用原生横向柱状图（`evidence`），方法与消融相邻，全部页面含英文讲者备注。
 - 重新运行 `validate-sharing.mjs`：英文无 CJK、链接/表格一致、PPTX 嵌入媒体 ≥3。
 - 四角色复核：模块与消融同节、标题连读成因果链、公式与数字沿用原文并标注来源。
+- v3 增量升级：新增 3 张原文图备份/附录页（slides 13–15），嵌入媒体 4→9，15 页讲者备注均加入 Board order / Check question / Teach-back；同步补齐原文全量清点、论证图、类型路由、费曼备课蓝图、分层 Deck 计划与备课老师视角。
 <!-- story-v2:end -->
+
+## 原生公式清点（2026-12-18）：无可转项
+
+- 全批次原生公式（OMML）排查跑到本 deck 的结论：**deck 文本层没有数学表达式可转**，因此没有 `math-map.mjs`、没有 `_bak_*`，包内 `native equations: 0`。
+- 证据：`math-inject.mjs --scan --all` 只报 1 条候选——第 4 页 `INSIGHT: PHOTO = PANORAMA CROP; ASG = SHARED CONDITION`。它是全大写卡片标题里的**定义式标签**（`=` 读作"意思是"），不是可求值表达式；`relation` 规则被 `=` 触发属误报。再用宽口径正则扫全部 `<a:t>`（`[A-Za-z]_[A-Za-z0-9]`、`∑∫√‖≤≥∈`、希腊字母、`sigmoid/softmax/cos`）——**命中 0 条**。
+- 论文公式确实存在但不在幻灯片正文里：`HoliLight-en.md` L174 的 $p_i=\operatorname{sigmoid}(b-\mathbf{z}_i^\top\mathbf{n}/\lVert\mathbf{z}_i\rVert_2)$ 与 zh 稿的其余数学段落只进了 SVG 配图和讲者备注，注入器只处理 `<p:sp>` 里的 `<a:t>`，不能凭空在页面上造一条 deck 从未出现过的公式（那属于内容变更，需先改 deck 再走注入）。
+- 因此本 deck 的 `EQ` 警告（若有）应读作"已核对，无可转项"，而不是"漏做"。若后续要把该光照一致性打分式放上第 4 或第 8 页，先补 MD→deck 文本，再按 `references/pptx-native-math.md` 建 `math-map.mjs`。
+
+<!-- baseline: slides=15 media=9 eqs=0 notes=15 -->
